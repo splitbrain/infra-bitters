@@ -41,10 +41,17 @@ log:
 
 accessLog:
   filePath: "/log/access.log"
+  format: json
   fields:
     defaultMode: keep
     headers:
-      defaultMode: keep
+      # Authorization and Cookie headers contain credentials
+      defaultMode: drop
+      names:
+        User-Agent: keep
+        Referer: keep
+        Content-Type: keep
+        X-Forwarded-Proto: keep
 
 providers:
   docker:
